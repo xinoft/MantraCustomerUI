@@ -1,0 +1,86 @@
+<header class="rbt-header rbt-header-9 storefront-header">
+  <div class="rbt-header-wrapper rbt-header-sticky-activation rbt-header-wrapper-three rbt-header-wrapper-one header-space-between rbt-bg-color-white header-not-transparent header-sticky plr--0">
+    <div class="rbt-wrapper-middle rbt-header-middle-one position-relative">
+      <div class="container">
+        <div class="mainbar-row align-items-center storefront-header-row">
+          <div class="header-left">
+            <div class="rbt-header-content rbt-gap--32">
+              <div class="mobile-menu-bar d-block d-xl-none">
+                <div class="hamberger">
+                  <button type="button" class="hamberger-button rbt-round-btn" aria-label="Open menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="header-info">
+                <div class="logo">
+                  <a routerLink="/" aria-label="Home">
+                    <img class="storefront-brand-logo" src="assets/images/logo/hugzy-horizontal.png" width="1991" height="443" alt="Hugzy Weaves">
+                  </a>
+                </div>
+              </div>
+
+              <div class="header-info p-0 d-none d-xl-flex rbt-category-update rbt-category-update-var-modern storefront-category-menu"
+                   [class.storefront-category-open]="categoriesOpen()"
+                   (focusout)="onCategoryFocusOut($event)" (keydown.escape)="closeCategories(categoryTrigger)">
+                <button #categoryTrigger type="button" class="rbt-btn-transparent has-bg-shape-hover storefront-category-trigger"
+                        aria-controls="header-categories" [attr.aria-expanded]="categoriesOpen()"
+                        (click)="toggleCategories()">
+                  <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                  <span>Shop by Categories</span>
+                </button>
+                @if (categoriesOpen()) {
+                  <div class="storefront-category-panel" id="header-categories">
+                    <app-category-navigation [mobile]="true" [dropdown]="true" (categorySelected)="closeCategories()"></app-category-navigation>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="header-right rbt-gap--32">
+            <ul class="rbt-quick-access">
+              <li class="rbt-access-box tooltips tooltip-distance-lg" data-tooltip="Search" data-tooltip-position="bottom">
+                <button type="button" data-live-search class="search-trigger-active rbt-round-btn has-rbt-md-fsize rbt-modern-close-btn" aria-label="Search" aria-controls="storefront-search-panel" [attr.aria-expanded]="searchOpen()" [class.open]="searchOpen()" (click)="toggleSearch()" (keydown.escape)="closeSearch()">
+                  <i class="fa-regular fa-search search-icon" aria-hidden="true"></i>
+                  <div class="modern-close-wrapper"></div>
+                </button>
+              </li>
+              <li class="rbt-access-box d-none d-lg-flex tooltips tooltip-distance-lg" data-tooltip="Profile" data-tooltip-position="bottom">
+                <a class="rbt-round-btn has-rbt-md-fsize" href="#!" data-bs-toggle="modal" data-bs-target="#signinModal" aria-label="Profile">
+                  <i class="fa-regular fa-user" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li class="rbt-access-box tooltips tooltip-distance-lg" data-tooltip="Compare" data-tooltip-position="bottom">
+                <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/compare" aria-label="Compare products">
+                  <i class="fa-regular fa-code-compare" aria-hidden="true"></i>
+                  <span class="access-box-count">{{ comparison.count() }}</span>
+                </a>
+              </li>
+              <li class="rbt-access-box rbt-wishlist d-none d-lg-flex tooltips tooltip-distance-lg" data-tooltip="Wishlist" data-tooltip-position="bottom">
+                <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/wishlist" aria-label="Wishlist">
+                  <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                  <div class="access-box-count">{{ wishlist.items().length }}</div>
+                </a>
+              </li>
+              <li class="rbt-access-box rbt-mini-cart tooltips tooltip-distance-lg" data-tooltip="Cart" data-tooltip-position="bottom">
+                <a class="rbt-cart-sidenav-activation rbt-round-btn has-rbt-md-fsize" href="#" aria-label="Cart">
+                  <i class="fa-regular fa-bag-shopping" aria-hidden="true"></i>
+                  <span class="access-box-count rbt-shiny">{{ cart.count() }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="storefront-search-panel" data-live-search class="rbt-search-dropdown rbt-search-dropdown-activation" [class.active]="searchOpen()">
+        @if(searchOpen()){<app-storefront-search (closed)="closeSearch()" /> }
+      </div>
+      <button type="button" class="close_search_dropdown common-close_search_dropdown storefront-search-backdrop" aria-label="Close search" (click)="closeSearch()" [attr.tabindex]="searchOpen()?0:-1"></button>
+    </div>
+  </div>
+  <div class="rbt-sticky-placeholder" aria-hidden="true"></div>
+</header>
+

@@ -1,0 +1,192 @@
+<h1 class="visually-hidden">Cart</h1>
+
+<app-header-navigation kind="header" variant="cart"></app-header-navigation>
+
+<app-template-utilities kind="rbt-preloader" variant="cart"></app-template-utilities>
+
+<app-side-navigation kind="mobile" variant="cart"></app-side-navigation>
+
+<app-side-navigation kind="categories" variant="cart"></app-side-navigation>
+
+<app-side-cart kind="cart" variant="cart"></app-side-cart>
+
+<app-side-navigation kind="special-offers" variant="cart"></app-side-navigation>
+
+<app-template-overlays kind="recent-viewModal" variant="cart"></app-template-overlays>
+
+<div class="rbt-breadcrumb-two rbt-bg-color-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="rbt-breadcrumb-inner text-left">
+                    <ul class="rbt-breadcrumb-page-list justify-content-start mt--0">
+                        <li class="rbt-breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li>
+                            <div class="icon-right"><i class="fa-solid fa-chevron-right"></i></div>
+                        </li>
+                        <li class="rbt-breadcrumb-item"><a href="#">Pages</a></li>
+                        <li>
+                            <div class="icon-right"><i class="fa-solid fa-chevron-right"></i></div>
+                        </li>
+                        <li class="rbt-breadcrumb-item active">Shopping Cart</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rbt-component-area rbt-cart-page rbt-section-gapBottom rbt-bg-color-white">
+        <div class="container">
+            <div class="row row--12">
+                <div class="col-lg-12">
+                    <div class="rbt-component-section-title d-flex flex-coloumn justify-content-center align-items-center p-0 mb--24 border-0">
+                        <h2 class="rbt-title rbt-scroll-trigger fade_in animation-order-1"><span class="rbt-bold--text">Shopping Cart</span></h2>
+
+                        <div class="rbt-quick-info-tag d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.9706 14.9359C18.8148 18.8649 15.7493 22 11.9891 22C8.12909 22 5 18.5858 5 14.6221C5 14.0924 4.99101 13.0336 5.74352 11.2472C6.19387 10.1781 6.47633 9.50646 6.63574 8.89253C6.72333 8.55511 6.89367 8.01904 7.37926 8.89253C7.66559 9.40757 7.67666 10.1483 7.67666 10.1483C7.67666 10.1483 8.74197 9.28536 9.4611 7.63673C10.5153 5.21985 9.67419 3.77512 9.38675 2.77048C9.28727 2.42294 9.22481 1.79833 9.90721 2.06409C10.6025 2.33495 12.4408 3.69334 13.4017 5.12512C14.7732 7.16855 15.2605 9.128 15.2605 9.128C15.2605 9.128 15.6997 8.55268 15.8553 7.95068C16.0312 7.27089 16.0338 6.59763 16.5988 7.32285C17.1361 8.01253 17.9341 9.3086 18.3833 10.5408C19.1989 12.7784 18.9706 14.9359 18.9706 14.9359Z" fill="url(#paint0_linear_47_23656)"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.9999 22C9.23852 22 7 19.7944 7 17.0735C7 15.4318 7.67145 14.435 9.0689 13.0833C9.96366 12.2179 10.8011 11.1549 11.157 10.4311C11.2271 10.2886 11.3866 9.54605 12.0014 10.4155C12.3239 10.8714 12.8296 11.6823 13.1538 12.3744C13.7127 13.5676 13.8461 14.7239 13.8461 14.7239C13.8461 14.7239 14.3938 14.4059 14.7692 13.5871C14.8902 13.3232 15.1348 12.3241 15.8186 13.323C16.3204 14.0561 17.0097 15.3741 16.9999 17.0735C16.9999 19.7944 14.7613 22 11.9999 22Z" fill="#FC9502"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.1019 16C12.8497 16 12.8497 17.4475 13.7996 19.3803C14.4321 20.6672 13.486 22 12.1019 22C10.7178 22 10 20.8271 10 19.3803C10 17.9335 11.3541 16 12.1019 16Z" fill="#FCE202"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_47_23656" x1="11.9995" y1="22.0148" x2="11.9995" y2="2.01511" gradientUnits="userSpaceOnUse">
+                                        <stop offset="1" stop-color="#FF4C0D"></stop>
+                                        <stop offset="1" stop-color="#FC9502"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <p>Items in your cart are not reserved until checkout.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row row--12 mt_dec--24 cart-scroll-layout">
+                <div class="col-12 col-md-12 col-lg-8 mt--24">
+                    <div #cartStickyPanel class="rbt-transparent-table-one-wrapper rbt-has-bg-gray rbt-scrollable-content cart-sticky-panel">
+                        <app-cart-items layout="page"></app-cart-items>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-12 col-lg-4 mt--24">
+                    <div #cartStickyPanel class="rbt-sidebar-cart cart-sticky-panel">
+                        <div class="inner-wrapper">
+                            <!-- Start Single Widget -->
+                            <div class="rbt-sidebar-widget">
+                                <div class="rbt-inner">
+                                    <!-- single collapase item -->
+                                    <div class="rbt-single-collapse-item">
+                                        <a class="rbt-collapse-btn d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#rbt-collapse-item-1" role="button" aria-expanded="true" aria-controls="rbt-collapse-item-1">
+                                            <h3 class="rbt-title rbt-text-bold mb--0 h6 cart-address-heading">
+                                                <span class="cart-address-heading-icon" aria-hidden="true"><i class="fa-light fa-truck-fast"></i></span>
+                                                Delivery address
+                                            </h3>
+                                            <span class="rbt-icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                        </a>
+                                        <div class="collapse show" id="rbt-collapse-item-1">
+                                            <app-cart-delivery-address></app-cart-delivery-address>
+                                        </div>
+                                    </div>
+                                    <!-- end single collapase item -->
+
+                                    <hr class="rbt-separator rbt-separator-gray200 mb--24 mt--24">
+
+                                    <!-- start single collapase item -->
+                                    <app-cart-coupon></app-cart-coupon>
+<!-- end single collapase item -->
+
+                                </div>
+                            </div>
+                            <!-- End Single Widget -->
+                        </div>
+
+                        <!-- Start Single Widget -->
+                        <div class="rbt-sidebar-widget mt--24">
+                            <div class="rbt-inner">
+                                <div class="rbt-cart-subttotal">
+                                    <p>Subtotal ({{ cart.count() }} items)</p>
+                                    <p class="price">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'INR':'symbol':'1.2-2') : 'Unavailable' }}</p>
+                                </div>
+                                @if(cart.couponCode() && !cart.couponError()){<div class="rbt-cart-subttotal"><p>Coupon ({{cart.couponCode()}})</p><p>−{{cart.discountAmount() | currency:'INR'}}</p></div>}
+<div class="rbt-cart-subttotal">
+                                    <p>Delivery charge</p>
+                                    <p class="price">{{delivery.loading() && delivery.charge() == null ? 'Calculating…' : delivery.charge() === 0 ? 'Free' : delivery.charge() != null ? (delivery.charge() | currency:'INR') : 'At checkout'}}</p>
+                                </div>
+                                <hr class="mb--8 mt--8 rbt-bg-color-gray-200">
+                                <div class="rbt-cart-subttotal mb--12">
+                                    <p class="subtotal"><strong>{{delivery.charge() == null ? 'Total (excl. delivery)' : 'Total'}}</strong></p>
+                                    <p class="price">{{ delivery.total() != null ? (delivery.total() | currency:'INR':'symbol':'1.2-2') : 'Unavailable' }}</p>
+                                </div>
+                                <div class="rbt-minicart-bottom mt--24">
+                                    <div class="checkout-btn mt--20">
+                                        @if(cart.loading() || !cart.items().length){
+                                        <button type="button" class="rbt-btn w-100 text-center checkout-disabled" disabled>Checkout</button>
+                                        } @else {
+                                        <a class="rbt-btn w-100 text-center" routerLink="/checkout">
+                                            <span class="btn-text">Checkout</span>
+                                        </a>
+                                        }
+                                    </div>
+                                    <div class="share-btn-grp rbt-link-hover">
+                                        <a href="cart.html" class="share-btn"><i class="fa-regular fa-pen mr--4"></i>
+                                            View Cart</a>
+                                    </div>
+                                    <ul class="rbt-cart-brand-list mt--24">
+                                        <li>
+                                            <a href="#!"><img src="assets/images/payment-brand/image-01.webp" alt="eCommerce Brand Image">
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Widget -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<app-similar-products kind="products" variant="cart"></app-similar-products>
+
+<app-template-overlays kind="notifyModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="comparison-message" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="findstoreModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="quickviewModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="popup-cartModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="quickviewSizeGuideModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="wishlistModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="addedcartModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="compareviewModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="socialShareModal" variant="cart"></app-template-overlays>
+
+<app-template-overlays kind="quickviewEditCartModal" variant="cart"></app-template-overlays>
+
+<app-footer></app-footer>
+
+<app-login></app-login>
+
+
+
+<app-template-overlays kind="demos-modal" variant="cart"></app-template-overlays>
+
+
+<app-template-utilities kind="rbt-toaster" variant="cart"></app-template-utilities>
+
+<app-template-utilities kind="rbt-toaster" variant="cart"></app-template-utilities>
+
+<app-template-utilities kind="rbt-progress-parent" variant="cart"></app-template-utilities>
+
+<app-template-utilities kind="close_side_menu" variant="cart"></app-template-utilities>
+
+<app-template-utilities kind="common-close_search_dropdown" variant="cart"></app-template-utilities>

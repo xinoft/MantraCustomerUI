@@ -1,0 +1,163 @@
+:host { display: contents; }
+.storefront-header-row .header-info .logo a img { width: 190px; max-width: 100%; height: auto; object-fit: contain; }
+
+.storefront-header-row {
+  gap: clamp(12px, 2vw, 32px);
+  justify-content: space-between;
+}
+
+.storefront-header-row > .header-left,
+.storefront-header-row > .header-right {
+  flex-shrink: 0;
+}
+
+/* The template also sets its search overlay flag while hovering a navigation submenu.
+   Only the search panel should activate the full-page search dismissal layer. */
+.rbt-search-dropdown:not(.active) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rbt-search-dropdown:not(.active) + .common-close_search_dropdown {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rbt-search-dropdown.active + .common-close_search_dropdown {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.storefront-search-backdrop{border:0;padding:0;background:rgb(0 0 0 / 55%);position:fixed;inset:0;z-index:9;width:100%;height:100%;}
+.rbt-search-dropdown[data-live-search]{z-index:10;max-height:calc(100vh - 60px);overflow:auto;scrollbar-width:thin;}
+.search-trigger-active[data-live-search]{border:0;background:transparent;}
+
+.storefront-category-menu {
+  position: relative;
+  --category-panel-width: 280px;
+}
+
+.storefront-category-trigger {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  white-space: nowrap;
+  position: relative;
+  z-index: 21;
+  width: var(--category-panel-width);
+  padding: 16px;
+  text-align: left;
+}
+
+.storefront-category-open .storefront-category-trigger {
+  background: var(--color-white, #fff);
+  color: var(--color-primary);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 5%);
+}
+
+.storefront-category-trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.storefront-category-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  width: var(--category-panel-width);
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-border, #eee);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
+}
+
+@media (max-width: 575px) {
+  .storefront-header {
+    --storefront-phone-header-height: 62px;
+  }
+
+  .storefront-header .rbt-header-wrapper-three.rbt-header-wrapper-one .rbt-header-middle-one {
+    min-height: var(--storefront-phone-header-height);
+  }
+
+  .storefront-header-row {
+    gap: 8px;
+  }
+
+  .storefront-header-row > .header-left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .storefront-header-row .rbt-header-content {
+    gap: 8px !important;
+  }
+
+  .storefront-header-row .header-info {
+    min-width: 0;
+  }
+
+  /* The template absolutely centers the logo on phones, which overlaps the actions at 320px. */
+  .storefront-header-row .header-info .logo {
+    position: static;
+    transform: none;
+  }
+
+  .storefront-header-row .header-info .logo a img {
+    width: 112px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .storefront-header-row .hamberger-button {
+    width: 44px;
+    height: 44px;
+    font-size: 13px;
+    background: transparent;
+  }
+
+  .storefront-header-row .header-right .rbt-quick-access {
+    gap: 4px;
+  }
+
+  .storefront-header-row .header-right .rbt-round-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    background: transparent !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  /* Reduce the visible 44px backgrounds to 40px without shrinking the touch targets. */
+  .storefront-header-row .header-right .rbt-round-btn::after,
+  .storefront-header-row .hamberger-button::after {
+    inset: 2px;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  .storefront-header-row .hamberger-button::after { border-radius: 4px; }
+
+  .storefront-header-row .header-right .rbt-round-btn > i {
+    line-height: 1;
+    margin: 0;
+  }
+
+  .rbt-search-dropdown[data-live-search] {
+    max-height: calc(100dvh - var(--storefront-phone-header-height));
+  }
+}

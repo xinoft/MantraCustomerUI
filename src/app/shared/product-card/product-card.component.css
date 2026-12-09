@@ -1,0 +1,15 @@
+:host { display: contents; }
+.catalog-code, .catalog-summary { font-size:14px; margin:8px 0; line-height:1.4; min-height:1.4em; }
+.catalog-title a,.catalog-code,.catalog-summary,.rbt-card-body .rbt-card-subtitle { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rbt-card-body .rbt-card-subtitle { min-height:1.5em; }
+.catalog-reveal { animation: catalog-reveal .4s ease-out; }
+.catalog-benefits { display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;font-size:12px;line-height:1.4;color:var(--color-body); }
+.catalog-benefits span { display:inline-flex;align-items:center;gap:5px; }
+@keyframes catalog-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .catalog-reveal { animation: none; } }
+
+.rbt-card-img .rbt-prd-img { aspect-ratio: 1246 / 976; width: 100%; object-fit: contain; }
+.catalog-wishlist { position:absolute; top:12px; right:12px; z-index:3; }
+@media(max-width:575px) {
+  .rbt-card-rating app-product-rating { --product-rating-star-size:14px; --product-rating-star-gap:3px; --product-rating-count-gap:6px; }
+}

@@ -1,0 +1,31 @@
+@let product = item();
+<div class="rbt-card rbt-product-card has-hover-box-shadow" [attr.data-product-id]="product.id">
+ <div class="inner catalog-reveal">
+  <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
+   <a routerLink="/product-details" [queryParams]="{productId:product.id}">
+    <img class="rbt-prd-img" [src]="image()" [alt]="product.name" (error)="imageFailed($event)" loading="lazy">
+    <img class="rbt-hover-img" [src]="hoverImage()" [alt]="product.name" (error)="imageFailed($event)" loading="lazy">
+   </a>
+   <app-product-badges [product]="product" />
+   <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position listing-overlay-actions">
+    <button class="rbt-quick-btn listing-overlay-action listing-quick-view" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" aria-label="Quick view" title="Quick view"><i class="fa-regular fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+    <app-wishlist-button [productId]="product.id" [stacked]="true" />
+   </div>
+  </div>
+  <div class="rbt-card-body">
+   <div class="rbt-card-subtitle rbt-card-catagories-text">@for(category of product.categories;track category.id;let last=$last){<a routerLink="/products" [queryParams]="{categoryId:category.id}">{{category.name}}</a>{{last?'':', '}}}</div>
+   <h2 class="rbt-card-title catalog-title"><a routerLink="/product-details" [queryParams]="{productId:product.id}" [title]="product.name">{{product.name}}</a></h2>
+   <p class="catalog-code" [title]="product.code">Code: {{product.code}}</p>
+   @if(product.shortDescription){<p class="catalog-summary" [title]="product.shortDescription">{{product.shortDescription}}</p>}
+   @if(product.reviewsEnabled){<div class="rbt-card-rating"><app-product-rating [average]="product.averageRating??0" [count]="product.reviewCount??0" /></div>}
+   @if(product.isFreeDeliveryEnabled||(product.isReturnEligible&&(product.returnDays??0)>0)){
+    <div class="catalog-benefits">
+     @if(product.isFreeDeliveryEnabled){<span><i class="fa-regular fa-truck" aria-hidden="true"></i> Free delivery</span>}
+     @if(product.isReturnEligible&&(product.returnDays??0)>0){<span class="catalog-return"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> {{product.returnDays}} {{product.returnDays===1?'day':'days'}} return policy</span>}
+    </div>
+   }
+   <div class="pricing-part"><app-product-price [product]="product" /><app-stock-warning [stockCount]="product.stockCount" /></div>
+   <div class="prd-btn-grp"><app-add-to-cart [product]="product" /><div class="listing-compare-link"><app-comparison-button [product]="product" variant="link" /></div></div>
+  </div>
+ </div>
+</div>

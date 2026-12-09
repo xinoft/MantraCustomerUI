@@ -1,0 +1,193 @@
+<h1 class="visually-hidden">Checkout Delivery Step One</h1>
+
+<app-header-navigation kind="header" variant="checkout"></app-header-navigation>
+
+<app-template-utilities kind="rbt-preloader" variant="checkout"></app-template-utilities>
+
+<app-side-navigation kind="mobile" variant="checkout"></app-side-navigation>
+
+<app-side-navigation kind="categories" variant="checkout"></app-side-navigation>
+
+<app-side-cart kind="cart" variant="checkout"></app-side-cart>
+
+<app-side-navigation kind="special-offers" variant="checkout"></app-side-navigation>
+
+<app-template-overlays kind="recent-viewModal" variant="checkout"></app-template-overlays>
+
+<div class="rbt-breadcrumb-two rbt-bg-color-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="rbt-breadcrumb-inner text-left">
+                    <ul class="rbt-breadcrumb-page-list justify-content-start mt--0">
+                        <li class="rbt-breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li>
+                            <div class="icon-right"><i class="fa-solid fa-chevron-right"></i></div>
+                        </li>
+                        <li class="rbt-breadcrumb-item"><a href="#">Checkout</a></li>
+                        <li>
+                            <div class="icon-right"><i class="fa-solid fa-chevron-right"></i></div>
+                        </li>
+                        <li class="rbt-breadcrumb-item active">Delivery Details</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rbt-component-area rbt-cart-page rbt-section-gapBottom rbt-bg-color-white">
+  <div class="container" [attr.aria-busy]="loading() || placing()">
+    @if(!sessionReady()){<p role="status">Loading checkout…</p>}
+    @else if(!auth.customer()){
+      <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray checkout-message">
+        <h2 class="h4">Sign in to checkout</h2><p>Sign in to choose a delivery address and place your order.</p>
+        <button type="button" class="rbt-btn" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in with Google</button>
+      </div>
+    }
+    @else if(order(); as receipt){
+      <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray checkout-message" role="status">
+        <h2 class="h4">Thank you! Your order has been placed.</h2>
+        <p>Order <strong>{{receipt.orderNumber}}</strong> · {{receipt.statusName || 'Confirmed'}}</p>
+        <p>{{receipt.address.name}} · {{receipt.address.phone}}<br>{{receipt.address.line1}} {{receipt.address.line2}} {{receipt.address.line3}} · {{receipt.address.pincode}}</p>
+        @for(item of receipt.items; track item.productId){<div class="rbt-cart-subttotal"><p>{{item.name}} × {{item.quantity}}@if(item.fulfillment?.length){@for(part of item.fulfillment;track part.id){<small class="d-block">{{part.quantity}} × {{part.statusName}}</small>}}</p><p>{{item.totalAmount | currency:'INR'}}</p></div>}
+        @if(receipt.couponApplied){<p>Coupon {{receipt.couponApplied}}: −{{receipt.discountAmount | currency:'INR'}}</p>}
+        <p>Delivery charge: {{(receipt.deliveryCharge ?? 0) | currency:'INR'}}</p>
+        <h3 class="h5">Original total: {{receipt.totalAmount | currency:'INR'}}</h3>@if(receipt.financials;as amounts){<p>Cancelled amount: {{amounts.cancelledAmount|currency:'INR'}} · Recorded refunds: {{amounts.refundedAmount|currency:'INR'}}</p><h3 class="h5">Net order value: {{amounts.netAmount|currency:'INR'}}</h3>}
+        @if(receipt.paymentMethod === 'Razorpay'){<p>Payment verified and received. @if(receipt.paymentMode === 1){<strong>Test payment.</strong>}</p>}
+        @else if(receipt.paymentMethod === 'No payment required'){<p>No payment required.</p>}
+        @else {<p>Your order is recorded. No online payment has been collected.</p>}
+        <a routerLink="/products" class="rbt-btn">Continue shopping</a>
+      </div>
+    }
+    @else if(payment.current(); as transaction) {
+      <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray checkout-message" aria-live="polite">
+        <h2 class="h4">Online payment</h2>
+        <p>Transaction reference: <strong>{{transaction.transactionId}}</strong></p>
+        <h3 class="h5">{{transaction.amount / 100 | currency:'INR'}}</h3>
+        @switch(transaction.status){
+          @case(paymentStatus.Creating){<p>Preparing your secure payment. Check its status before trying again.</p>}
+          @case(paymentStatus.AwaitingPayment){<p>Complete your payment in the secure Razorpay window. If you were debited, check the status before retrying.</p>}
+          @case(paymentStatus.Capturing){<p>Your payment is being verified. Do not pay again.</p>}
+          @case(paymentStatus.Cancelled){<p>Payment checkout cancelled. No order has been confirmed.</p>}
+          @case(paymentStatus.Expired){<p>Payment checkout expired. Review your cart before starting another payment.</p>}
+          @case(paymentStatus.ReviewRequired){<p>Payment needs manual reconciliation. Please contact support with this reference. Do not pay again.</p>}
+        }
+        @if(transaction.failureReason){<p class="text-muted">{{transaction.failureReason}}</p>}
+        @if(error()){<div class="checkout-error mb--12" role="alert">{{error()}}</div>}
+        <div class="checkout-payment-actions">
+          @if(payment.canContinue()){<button type="button" class="rbt-btn" [disabled]="placing()" (click)="continuePayment()">Continue payment</button>}
+          <button type="button" class="rbt-btn rbt-btn-gray-light" [disabled]="placing()" (click)="refreshPayment()">{{placing() ? 'Checking…' : 'Check payment status'}}</button>
+          @if(payment.canCancel()){<button type="button" class="rbt-btn rbt-btn-gray-light" [disabled]="placing()" (click)="cancelPayment()">Cancel payment</button>}
+          @if(payment.closed()){<button type="button" class="rbt-btn" [disabled]="placing()" (click)="restartCheckout()">Return to checkout</button>}
+        </div>
+      </div>
+    }
+    @else {
+      @if(error()){<div class="checkout-error mb--20" role="alert">{{error()}}</div>}
+      @if(loading()){<p role="status">Loading your addresses and order summary…</p>}
+      <div class="row row--12 mt_dec--24">
+        <div class="col-12 col-lg-8 mt--24">
+          <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray">
+            <div class="rbt-checkout-wrapper-box">
+              <div class="rbt-checkout-single-content active">
+                <span class="rbt-checkout-step">1</span>
+                <div class="inner w-100">
+                  <h3 class="title h5">Delivery Details</h3>
+                  <p>Choose a saved address or add a new delivery address.</p>
+                  <fieldset [disabled]="loading() || placing() || !!pending()">
+                    <div class="checkout-address-list">
+                      @for(address of addresses(); track address.id){
+                        <label class="checkout-address-card" [class.selected]="selectedAddress() === address.id">
+                          <input type="radio" name="deliveryAddress" [value]="address.id" [checked]="selectedAddress() === address.id" (change)="selectDeliveryAddress(address.id)">
+                          <span><strong>{{address.name}}</strong><br>{{address.phone}}<br>{{address.line1}} {{address.line2}} {{address.line3}}<br>{{address.cityName}} {{address.stateName}} {{address.countryName}} {{address.pincode}}</span>
+                        </label>
+                      } @empty { @if(!loading()){<p>No saved addresses yet. Add one below.</p>} }
+                    </div>
+                    @if(!addingAddress()){<button class="rbt-btn rbt-btn-md rbt-btn-gray-light mt--16" type="button" (click)="addingAddress.set(true)">Add new address</button>}
+                  </fieldset>
+                  @if(addingAddress() && auth.customer(); as customer){
+                    <div class="mt--20"><app-checkout-address [customer]="customer" (saved)="addressSaved($event)" (cancelled)="addingAddress.set(false)"></app-checkout-address></div>
+                  }
+                </div>
+              </div>
+              <div class="rbt-checkout-single-content">
+                <span class="rbt-checkout-step">2</span><div class="inner w-100"><h3 class="title h5">Payment method</h3>
+                  @if(freeOrder()){<p>No payment required for this order.</p>}
+                  @else if(payment.methods(); as methods){
+                    <fieldset class="checkout-address-list" [disabled]="loading() || placing() || !!pending() || !!payment.request()">
+                      @if(methods.cashOnDeliveryEnabled){<label class="checkout-payment-method-card" [class.selected]="payment.selected() === 'cod'"><input type="radio" name="paymentMethod" [checked]="payment.selected() === 'cod'" (change)="payment.selected.set('cod')"><span><strong>Cash on Delivery</strong><br>Pay when your order arrives.</span></label>}
+                      @if(methods.razorpayEnabled){<label class="checkout-payment-method-card" [class.selected]="payment.selected() === 'razorpay'"><input type="radio" name="paymentMethod" [checked]="payment.selected() === 'razorpay'" (change)="payment.selected.set('razorpay')"><span><strong>Pay online with Razorpay</strong><br>UPI, cards and other supported methods. @if(methods.mode === 1){<strong>Test mode.</strong>}</span></label>}
+                      @if(!methods.cashOnDeliveryEnabled && !methods.razorpayEnabled){<p>No payment methods are available. Please try again later.</p>}
+                    </fieldset>
+                  } @else {<p>Loading payment methods…</p>}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 mt--24">
+          <div class="rbt-sidebar-cart sticky-top"><div class="rbt-sidebar-widget"><div class="rbt-inner">
+            <div class="rbt-title-part d-flex mb--12 justify-content-between align-items-center"><h3 class="title h5 mb--0">Order summary</h3><a routerLink="/cart">Edit cart</a></div>
+            <app-cart-coupon (changed)="load()" [disabled]="placing() || !!pending()"></app-cart-coupon>
+            @if(quote(); as summary){
+              @for(item of summary.items; track item.productId){<div class="checkout-summary-line"><span>{{item.name}}<small>{{item.quantity}} × {{item.unitPrice | currency:'INR'}}</small>@if(item.isFreeDeliveryEnabled){<small>Free delivery</small>}</span><strong>{{item.totalAmount | currency:'INR'}}</strong></div>}
+              @if(!summary.items.length){<p>Your cart is empty.</p><a routerLink="/products">Continue shopping</a>}
+              @else {
+                <div class="rbt-cart-subttotal mt--20"><p>Subtotal ({{summary.quantity}} items)</p><p>{{(summary.subtotal ?? summary.totalAmount) | currency:'INR'}}</p></div>
+                @if(summary.couponCode){<div class="rbt-cart-subttotal"><p>Coupon ({{summary.couponCode}})</p><p>−{{summary.discountAmount | currency:'INR'}}</p></div>}
+                <div class="rbt-cart-subttotal"><p>Delivery charge</p><p>{{summary.deliveryCharge === 0 || summary.isFreeDelivery ? 'Free' : summary.deliveryCharge != null ? (summary.deliveryCharge | currency:'INR') : 'Select address'}}</p></div>
+                <hr><div class="rbt-cart-subttotal"><strong>Total</strong><strong>{{summary.totalAmount | currency:'INR'}}</strong></div>
+              }
+            }
+            <button type="button" class="rbt-btn w-100 text-center mt--20" [disabled]="loading() || placing() || cart.loading() || (!freeOrder() && (!payment.methods()?.cashOnDeliveryEnabled && !payment.methods()?.razorpayEnabled)) || (!pending() && !payment.request() && (!quote()?.items?.length || !selectedAddress() || addingAddress()))" (click)="place()">{{placing() ? 'Processing…' : pending() ? 'Retry order' : payment.request() ? 'Recover payment' : !freeOrder() && payment.selected() === 'razorpay' ? 'Pay now' : 'Place order'}}</button>
+            <button type="button" class="checkout-refresh mt--16" [disabled]="loading() || placing()" (click)="load()">Refresh checkout</button>
+          </div></div></div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<app-similar-products kind="products" variant="checkout"></app-similar-products>
+
+<app-template-overlays kind="notifyModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="comparison-message" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="findstoreModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="quickviewModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="popup-cartModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="quickviewSizeGuideModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="wishlistModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="addedcartModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="compareviewModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="socialShareModal" variant="checkout"></app-template-overlays>
+
+<app-template-overlays kind="quickviewEditCartModal" variant="checkout"></app-template-overlays>
+
+<app-footer></app-footer>
+
+<app-login></app-login>
+
+
+
+<app-template-overlays kind="demos-modal" variant="checkout"></app-template-overlays>
+
+
+<app-template-utilities kind="rbt-toaster" variant="checkout"></app-template-utilities>
+
+<app-template-utilities kind="rbt-toaster" variant="checkout"></app-template-utilities>
+
+<app-template-utilities kind="rbt-progress-parent" variant="checkout"></app-template-utilities>
+
+<app-template-utilities kind="close_side_menu" variant="checkout"></app-template-utilities>
+
+<app-template-utilities kind="common-close_search_dropdown" variant="checkout"></app-template-utilities>

@@ -1,0 +1,24 @@
+<footer class="rbt-footer rbt-footer-style-three rbt-bg-color-gray-light pt--8">
+  <div class="container">
+    @if(socialLinks().length){
+    <div class="footer-social-row">
+      <p class="mb--0">Follow Us:</p>
+      <ul class="rbt-social-icon-list">
+          @for(link of socialLinks(); track link.platform){
+            <li><a [href]="link.url" [attr.aria-label]="link.label" target="_blank" rel="noopener noreferrer"><i [class]="'fa-brands '+link.icon" aria-hidden="true"></i></a></li>
+          }
+      </ul>
+    </div>
+    }
+    <nav class="footer-links" aria-label="Footer links">
+      <a routerLink="/policies" fragment="terms-and-conditions">Terms &amp; Conditions</a>
+      <a routerLink="/policies" fragment="privacy-policy">Privacy Policy</a>
+      <a routerLink="/policies" fragment="shipping-policy">Shipping Policy</a>
+      <a routerLink="/policies" fragment="cancellation-and-refunds">Cancellation, Returns &amp; Refunds</a>
+      <a routerLink="/contact" class="footer-contact-link">Contact Us</a>
+    </nav>
+    <div class="copyright-area copyright-style-1">
+      <p class="mb--0">© <span class="copyright-year">2026</span> Hugzy Weaves. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

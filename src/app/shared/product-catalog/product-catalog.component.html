@@ -1,0 +1,327 @@
+<div class="rbt-component-area rbt-shop-filter-area rbt-bg-color-white rbt-section-gapBottom">
+        <div class="container">
+            <div class="row row--16 mt_dec--24 catalog-scroll-layout">
+                <div class="col-xl-3 col-lg-4 col-md-12 col-sm-12 col-12 mt--24 d-none d-lg-block">
+                    <aside #catalogSidebar class="rbt-sidebar has-rbt-fshape d-none d-lg-block catalog-sticky-sidebar">
+    <div class="rbt-sidebar-widget-wrapper rbt-sidebar-bg-one position-relative">
+
+        <div class="rbt-sidebar-top">
+            <h2 class="rbt-sidebar-title h6"><i class="fa-sharp fa-regular fa-filter-list mr--4"></i>
+                Filter &amp; Refine
+                <span class="rbt-fshape-right-portion">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="42" height="40" viewBox="0 0 52 50" fill="none">
+                        <path d="M51.5337 49.984C-64.8544 49.9977 116.427 49.9764 0.0390625 49.9901C0.0390625 31.262 0.0390625 20.7619 0.0390625 2.03378C11.2391 1.63419 16.5034 4.56468 19.5034 10.5602L30.0034 38.5311C34.0374 47.934 45.4209 49.4481 51.5337 49.984Z" fill="var(--color-white)"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.246 1.97519C16.582 3.50685 18.8114 5.90944 20.3979 9.07997L20.4213 9.12681L30.9315 37.1248C33.053 42.053 36.807 44.7979 40.7367 46.3047C44.6934 47.8219 48.798 48.068 51.4731 47.987C51.4731 47.987 51.51 49.2041 51.5337 49.984C48.7087 50.0695 44.3134 49.8162 40.02 48.17C35.7052 46.5155 31.4643 43.4388 29.0842 37.891L29.0751 37.8698C29.0751 37.8698 19.997 12.7279 18.5857 9.92689C17.1743 7.12591 15.2591 5.09828 12.4108 3.79055C8.49554 1.49902 0.0390625 2.03378 0.0390625 2.03378C0.0390625 20.7619 0.0390625 31.262 0.0390625 49.9901L0.0408325 0.0348727C5.70805 -0.16568 9.9493 0.461575 13.246 1.97519Z" fill="var(--color-gray-200)"></path>
+                    </svg>
+                </span>
+            </h2>
+        </div>
+        <div class="rbt-sidebar-bottom">
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-3" role="button" aria-expanded="false" aria-controls="rbt-collapse-3">
+                            Categories
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="collapse show" id="rbt-collapse-3"><ng-container *ngTemplateOutlet="categoryFilter; context: { prefix: 'desktop' }"></ng-container></div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+
+
+            <!-- Start Widget Area  -->
+            <ng-container *ngTemplateOutlet="priceFilter; context: { prefix: 'desktop' }"></ng-container>
+<!-- End Widget Area  -->
+
+            <!-- Start Widget Area  -->
+            <ng-container *ngTemplateOutlet="colourFilter; context: { prefix: 'desktop' }"></ng-container>
+<!-- End Widget Area  -->
+
+        </div>
+    </div>
+    <div class="rbt-sidebar-widget-wrapper">
+        <div class="rbt-sidebar-widget-img">
+            <a href="#"><img src="assets/images/sidebar/sidebar-banner-one.webp" alt="Sidebar Banner"></a>
+        </div>
+    </div>
+</aside>
+                </div>
+                <div #catalogResults class="catalog-results col-xl-9 col-lg-8 col-md-12 col-sm-12 col-12 mt--24 mt_sm--8 mt_md--8" tabindex="-1" role="region" aria-label="Product results">
+                    <div class="row row--12">
+    <div class="col-md-12">
+        <div class="rbt-shop-tools-wrapper">
+            <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper w-100">
+                <p class="rbt-shop-tools-title h6">Fast Filter :</p>
+                <div class="rbt-shop-filter-tag-list rbt-tag-list rbt-tag-list-rounded rbt-tag-list-var-one">
+                    @for (tag of tagOptions(); track tag.id) {
+                    <a href="#" [class.catalog-tag-selected]="selectedTags().includes(tag.id)" [attr.aria-pressed]="selectedTags().includes(tag.id)" role="button" (click)="chooseTag(tag.id,$event)"><i [class]="tag.icon" aria-hidden="true"></i> {{ tag.name }}</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="rbt-shop-tools-wrapper rbt-shop-tools-wrapper-var-one mt--20 mt_sm--12">
+            <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper sm_w-100 md_w-100">
+                <p class="rbt-shop-tools-title h6">{{ resultSummary() }} @if(selectedSearch();as keyword){<span class="catalog-search-keyword"> · Search: “{{keyword}}”</span>}</p>
+                <div class="catalog-layout-controls d-none d-lg-flex" role="group" aria-label="Products per row">
+                    @for (count of [2,3,4]; track count) { <button type="button" [class.active]="columns() === count" [attr.aria-pressed]="columns() === count" [attr.aria-label]="count + ' products per row'" [title]="count + ' products per row'" (click)="chooseColumns(count,$event)"><i class="fa-regular" [class.fa-grid-2]="count === 2" [class.fa-grid]="count === 3" [class.fa-grid-4]="count === 4"></i></button> }
+                </div>
+                <div class="rbt-shop-tools-title h3 rbt--text-color-heading d-flex w-100 justify-content-end d-lg-none">
+                    <div class="rbt-modern-select rbt-shop-view-sort-select-one rbt-shop-sort-icon-only">
+                        <select class="rbt-select-activation rbt-select-icon-only" data-catalog-sort aria-label="Sort products" [value]="selectedSort()" (change)="chooseSort($any($event.target).value)">
+@if(selectedSearch()){<option value="relevance">Relevance</option>}<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="rbt-shop-tool-content rbt-shop-view-sort-wrapper d-none d-lg-flex">
+                <div class="rbt-tools-select-single">
+                    <p class="rbt-shop-tools-title h6">Sort :</p>
+                    <div class="rbt-modern-select rbt-shop-view-sort-select-one">
+                        <select class="rbt-select-activation" data-catalog-sort aria-label="Sort products" [value]="selectedSort()" (change)="chooseSort($any($event.target).value)">
+@if(selectedSearch()){<option value="relevance">Relevance</option>}<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+                    </div>
+                </div>
+                <div class="rbt-tools-select-single d-none d-lg-flex">
+                    <p class="rbt-shop-tools-title h6">Show :</p>
+                    <div class="rbt-modern-select rbt-shop-view-sort-select-two">
+                        <select class="rbt-select-activation" data-catalog-page-size aria-label="Products per page" [value]="pageSize()" (change)="changePageSize($any($event.target).value)">
+                            @for(size of pageSizes;track size){<option [value]="size">{{size}} Items</option>}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper d-none d-lg-flex">
+                <div class="rbt-inner-search-field style-one rbt-search-field-rounded">
+                    <input type="text" placeholder="Search for products">
+                    <button class="rbt-round-btn search-btn" type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+        </div>
+        <div class="rbt-shop-tools-wrapper mt--20 d-none d-lg-block">
+            <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper">
+                <div class="rbt-shop-filter-tag-list rbt-tag-list rbt-tag-list-sm rbt-tag-list-bg-var-one rbt-tag-list-rounded rbt-tag-cancel-var">
+                    @for (tag of selectedTagOptions(); track tag.id) {
+                    <a href="#" (click)="chooseTag(tag.id,$event)" [attr.aria-label]="'Remove ' + tag.name + ' filter'"><i class="fa-solid fa-xmark"></i> {{tag.name}}</a>
+                    }
+                    @if (selectedTagOptions().length) { <a href="#" class="text-decoration-underline" (click)="clearTags($event)">Clear tags</a> }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rbt-shop-tool-content rbt-shop-view-var-wrapper justify-content-between d-lg-none mt--16 mt_sm--12">
+    <p class="rbt-shop-tools-title h6 rbt-text-color-heading">
+        <a href="#" class="rbt-filter-offcanvas-activation rbt-filter-button">
+            <i class="fa-sharp fa-regular fa-filter mr--4"></i>
+            <span class="filter-text">Show Filter</span>
+        </a>
+    </p>
+</div>
+
+<!-- Start Side Nav -->
+<div class="rbt-filter-offcanvas-area side-menu start-from-left">
+    <div class="inner-wrapper p--32">
+        <aside class="rbt-sidebar position-sticky sticky-top">
+            <div class="rbt-sidebar-widget-wrapper rbt-sidebar-bg-one position-relative">
+
+                <button class="rbt-sidebar-close-btn">
+                    <i class="fa-sharp fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="rbt-sidebar-top">
+                    <h2 class="rbt-sidebar-title h6"><i class="fa-sharp fa-regular fa-filter-list mr--4"></i>
+                        Filter &amp; Refine
+                    </h2>
+                </div>
+                <div class="rbt-sidebar-bottom">
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-3" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-3">
+                                    Categories
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="mobile-rbt-collapse-3"><ng-container *ngTemplateOutlet="categoryFilter; context: { prefix: 'mobile' }"></ng-container></div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-4" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-4">
+                                    Filter by Size
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="mobile-rbt-collapse-4">
+                                <ul class="rbt-sidebar-list-wrapper rbt-size-select-btn">
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-rbt-prd-size-1" type="radio" name="rbt-prd-size">
+                                        <label for="mobile-rbt-prd-size-1">
+                                            <span>L</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-rbt-prd-size-2" type="radio" name="rbt-prd-size">
+                                        <label for="mobile-rbt-prd-size-2">
+                                            <span>M</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-rbt-prd-size-3" type="radio" name="rbt-prd-size">
+                                        <label for="mobile-rbt-prd-size-3">
+                                            <span>S</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-rbt-prd-size-4" type="radio" name="rbt-prd-size">
+                                        <label for="mobile-rbt-prd-size-4">
+                                            <span>XS</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-rbt-prd-size-5" type="radio" name="rbt-prd-size">
+                                        <label for="mobile-rbt-prd-size-5">
+                                            <span>XL</span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-5" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-5">
+                                    Categories
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="mobile-rbt-collapse-5">
+                                <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-prd-status-1" type="checkbox" name="prd-status-1">
+                                        <label for="mobile-prd-status-1">On sale <span class="rbt-lable count">(96)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-prd-status-2" type="checkbox" name="prd-status-2">
+                                        <label for="mobile-prd-status-2">In stock <span class="rbt-lable count">(12)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="mobile-prd-status-3" type="checkbox" name="prd-status-3">
+                                        <label for="mobile-prd-status-3">On backorder <span class="rbt-lable count">(67)</span></label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+
+
+                    <!-- Start Widget Area  -->
+                    <ng-container *ngTemplateOutlet="priceFilter; context: { prefix: 'mobile' }"></ng-container>
+<!-- End Widget Area  -->
+
+                    <!-- Start Widget Area  -->
+                    <ng-container *ngTemplateOutlet="colourFilter; context: { prefix: 'mobile' }"></ng-container>
+<!-- End Widget Area  -->
+
+
+                </div>
+            </div>
+
+        </aside>
+    </div>
+</div>
+<!-- End Side Nav -->
+<!-- <a class="close_side_menu" href="#"></a> -->
+                    <!-- Start Card Area -->
+<div class="row row--12 mt_sm--8 mt_md--8">@if (state().status === "loading") { <p class="mt--24" role="status">Loading products…</p> }
+@else if (state().status === "error") { <div class="mt--24" role="alert"><p>{{ state().message }}</p><button class="rbt-btn rbt-btn-sm" type="button" (click)="retry()">Retry products</button></div> }
+@else if (state().result; as result) {
+@if (!result.items.length) { <p class="mt--24" role="status">No products found{{ result.categoryId ? " in this category or its subcategories" : "" }}.</p> }
+@for (product of visibleProducts(); track product.id) { <div class="catalog-product-column col-6 mt--24" [style.--catalog-columns]="columns()"><app-product-card [item]="product"></app-product-card></div> }
+}</div>
+<!-- End Card Area -->
+                    <div class="row mt--40 mt_sm--16">
+                        <div class="col-12">
+                            @if (pageCount() > 1) {
+<nav aria-label="Product pages">
+    <ul class="rbt-pagination">
+        <li [class.disabled]="page()===1"><a href="#" aria-label="Previous page" [attr.aria-disabled]="page()===1" [attr.tabindex]="page()===1?-1:0" (click)="goToPage(page()-1, $event)"><i class="fa-regular fa-chevron-left"></i></a></li>
+        @for (number of pageNumbers(); track number) {
+          <li [class.active]="page()===number"><a href="#" [attr.aria-label]="'Page '+number" [attr.aria-current]="page()===number?'page':null" (click)="goToPage(number, $event)">{{number}}</a></li>
+        }
+        <li [class.disabled]="page()===pageCount()"><a href="#" aria-label="Next page" [attr.aria-disabled]="page()===pageCount()" [attr.tabindex]="page()===pageCount()?-1:0" (click)="goToPage(page()+1, $event)"><i class="fa-regular fa-chevron-right"></i></a></li>
+    </ul>
+</nav>
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<ng-template #categoryFilter let-prefix="prefix">
+  <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+    <li class="rbt-check-group">
+      <input [id]="prefix + '-category-all'" type="checkbox" [checked]="selectedCategory() === null" (change)="chooseCategory(null)">
+      <label [attr.for]="prefix + '-category-all'">All Products</label>
+    </li>
+    @for (category of categoryOptions(); track category.id) {
+      <li class="rbt-check-group" [style.margin-left.px]="category.depth * 12">
+        <input [id]="prefix + '-category-' + category.id" type="checkbox" [checked]="selectedCategory() === category.id" (change)="chooseCategory(selectedCategory() === category.id ? null : category.id)">
+        <label [attr.for]="prefix + '-category-' + category.id">{{ category.name }}<span class="rbt-lable count">{{ state().result?.categoryId === category.id ? '(' + state().result?.totalCount + ')' : '' }}</span></label>
+      </li>
+    }
+    @if (categories.status() === 'loading') { <li role="status">Loading categories…</li> }
+    @else if (categories.status() === 'error') { <li><button type="button" (click)="categories.load()">Retry categories</button></li> }
+  </ul>
+</ng-template>
+
+
+<ng-template #colourFilter let-prefix="prefix">
+  <div class="rbt-single-widget rbt-widget-categories colour-filter">
+    <h2 class="rbt-widget-title rbt-widget-title-without-border h4"><button type="button" class="colour-filter-heading" data-bs-toggle="collapse" [attr.data-bs-target]="'#' + prefix + '-colour-filter'" aria-expanded="true">Filter by color <i class="fa-regular fa-chevron-up"></i></button></h2>
+    <div class="collapse show" [id]="prefix + '-colour-filter'">
+      <div class="rbt-inner-search-field pt--16 pb--16"><input type="search" placeholder="Search colours" aria-label="Search colours" [value]="colourSearch()" (input)="colourSearch.set($any($event.target).value)"></div>
+      <ul class="rbt-sidebar-list-wrapper rbt-categories-list-color-swatch">
+        @for (colour of shownColours(); track colour.name) {
+          <li class="rbt-color-swatch-group"><button type="button" class="colour-filter-option" [attr.aria-pressed]="selectedColours().includes(colour.name)" [disabled]="state().status === 'loading' || (!colourCount(colour.name) && !selectedColours().includes(colour.name))" (click)="chooseColour(colour.name)"><span class="colour-filter-dot" [style.backgroundColor]="colour.hex">@if (selectedColours().includes(colour.name)) { <i class="fa-solid fa-check"></i> }</span><span>{{colour.name}}</span><span class="colour-filter-count">({{colourCount(colour.name)}})</span></button></li>
+        }
+      </ul>
+      @if (!filteredColours().length) { <p>No colours match your search.</p> }
+      @if (!colourSearch()) { <button type="button" class="colour-filter-more" (click)="showAllColours.set(!showAllColours())">{{showAllColours() ? 'Show less' : 'Show more'}} <i class="fa-regular fa-chevron-down"></i></button> }
+      @if (selectedColours().length) { <button type="button" class="colour-filter-more" (click)="clearColours()">Clear colours</button> }
+    </div>
+  </div>
+</ng-template>
+<ng-template #priceFilter let-prefix="prefix">
+  <div class="rbt-single-widget rbt-widget-categories price-filter"><h2 class="rbt-widget-title rbt-widget-title-without-border h4">Filter by price</h2>
+    <ul class="rbt-sidebar-list-wrapper">
+      @for (range of priceRanges(); track range.key) { <li><label class="price-filter-option" [for]="prefix + range.key"><input type="checkbox" [id]="prefix + range.key" [checked]="selectedPrices().includes(range.key)" (change)="choosePrice(range.key)"><span>{{range.label}}</span><span class="price-filter-count">({{range.count}})</span></label></li> }
+    </ul>
+    <div class="price-range-slider" role="group" aria-label="Price range">
+      <div class="price-range-track"></div>
+      <div class="price-range-selected" [style.left.%]="priceSliderPercent(priceSliderMin())" [style.right.%]="100 - priceSliderPercent(priceSliderMax())"></div>
+      <input class="price-range-min" type="range" [min]="priceSliderFloor()" [max]="priceSliderLimit()" step="0.01" [value]="priceSliderMin()" [disabled]="priceSliderFloor()===priceSliderLimit()" [style.z-index]="priceSliderPercent(priceSliderMin()) >= 95 ? 4 : 2" aria-label="Minimum price" [attr.aria-valuetext]="'₹' + priceSliderMin()" (input)="slidePrice($any($event.target).value, true)">
+      <input class="price-range-max" type="range" [min]="priceSliderFloor()" [max]="priceSliderLimit()" step="0.01" [value]="priceSliderMax()" [disabled]="priceSliderFloor()===priceSliderLimit()" aria-label="Maximum price" [attr.aria-valuetext]="'₹' + priceSliderMax()" (input)="slidePrice($any($event.target).value, false)">
+    </div>
+    <form class="price-filter-inputs" (submit)="$event.preventDefault(); applyPrice()"><input type="number" min="0" step="0.01" placeholder="₹ Min" aria-label="Minimum price in INR" [value]="minimumPrice()" (input)="minimumPrice.set($any($event.target).value)"><input type="number" min="0" step="0.01" placeholder="₹ Max" aria-label="Maximum price in INR" [value]="maximumPrice()" (input)="maximumPrice.set($any($event.target).value)"><button type="submit" class="rbt-btn rbt-btn-sm">Go</button></form>
+    @if (priceError()) { <p role="alert">{{priceError()}}</p> }
+    <button type="button" class="colour-filter-more" (click)="clearPrice()">Clear price</button>
+  </div>
+</ng-template>

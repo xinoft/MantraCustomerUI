@@ -1,0 +1,10 @@
+:host { display: contents; }
+
+.popup-mobile-menu .inner-wrapper .inner-top { margin-bottom: 0; }
+
+@media (max-width: 575px) {
+  .popup-mobile-menu .close-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
