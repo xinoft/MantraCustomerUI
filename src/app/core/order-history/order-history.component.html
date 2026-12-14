@@ -3,7 +3,7 @@
 <app-side-navigation kind="categories" variant="home"></app-side-navigation>
 <app-side-cart kind="cart" variant="home"></app-side-cart>
 <div class="rbt-breadcrumb-two rbt-bg-color-gray-100"><div class="container"><div class="rbt-breadcrumb-inner text-left"><ul class="rbt-breadcrumb-page-list justify-content-start mt--0"><li class="rbt-breadcrumb-item"><a routerLink="/">Home</a></li><li><i class="fa-solid fa-chevron-right"></i></li><li class="rbt-breadcrumb-item"><a routerLink="/account">Profile</a></li><li><i class="fa-solid fa-chevron-right"></i></li><li class="rbt-breadcrumb-item active">Order History</li></ul></div></div></div>
-<main class="rbt-component-area rbt-section-gap rbt-bg-color-gray-light"><div class="container"><div class="row row--12 mt_dec--24">
+<main class="account-page rbt-component-area rbt-section-gap rbt-bg-color-gray-light"><div class="container"><div class="row row--12 mt_dec--24">
   <div class="col-12 col-md-12 col-lg-4 col-xl-3 mt--24"><app-account-sidebar [orderCount]="total()"></app-account-sidebar></div>
   <section class="col-12 col-md-12 col-lg-8 col-xl-9 mt--24"><div class="rbt-profile-content-area rbt-scrollable-content">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb--24"><h1 class="h3 mb--0">My orders</h1>
@@ -30,7 +30,7 @@
                     } @else {<img [src]="item.imageUrl" [alt]="item.name" loading="lazy" (error)="imageFailed($event)">}
                   }
                   <div>{{item.name}}<small class="d-block">{{item.code}}</small></div>
-                </div></td><td>{{item.quantity}}</td><td>{{item.unitPrice | currency:'INR'}}</td><td>{{item.totalAmount | currency:'INR'}}</td>
+                </div></td><td data-label="Quantity">{{item.quantity}}</td><td data-label="Price">{{item.unitPrice | currency:'INR'}}</td><td data-label="Total">{{item.totalAmount | currency:'INR'}}</td>
                 <td class="order-item-status"><div class="item-status-stack">
                   <span class="order-status">{{item.statusName || order.statusName}}</span>
                   @if(item.cancellationRefund;as refund){<small class="cancellation-refund-status">{{refund.status}}: {{refund.amount|currency:'INR'}} · {{refund.initiatedAt|date:'medium'}}</small>}

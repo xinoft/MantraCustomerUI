@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { CustomerAuthService } from '../services/customer-auth.service';
 /** Shares the template account navigation across profile and order-history screens. */
-@Component({ selector: 'app-account-sidebar', standalone: false, templateUrl: './account-sidebar.component.html', changeDetection: ChangeDetectionStrategy.OnPush })
+@Component({ selector: 'app-account-sidebar', standalone: false, templateUrl: './account-sidebar.component.html', styleUrl: './account-sidebar.component.css', changeDetection: ChangeDetectionStrategy.OnPush })
 export class AccountSidebarComponent {
   readonly auth = inject(CustomerAuthService);
   readonly orderCount = input<number | null>(null);

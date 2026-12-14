@@ -1,0 +1,18 @@
+@media (max-width: 991.98px) {
+  :host { display: block; }
+  .rbt-profile-sidebar { position: static !important; padding: 14px; max-height: none; height: auto; overflow: visible; border: 1px solid #e8ebf1; border-radius: 14px; }
+  .rbt-user-profile { margin: 0; padding: 0; }
+  .rbt-user-profile-img { width: 38px; height: 38px; min-width: 38px; margin: 0; }
+  .rbt-user-profile-img img { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; }
+  .rbt-user-profile > div { min-width: 0; }
+  .rbt-user-profile h2 { font-size: 15px; line-height: 1.4; }
+  .rbt-user-profile small { display: block; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+  .rbt-profile-sidebar > hr { margin: 12px 0 !important; }
+  .rbt-sidebar-widgets { display: flex; flex-wrap: wrap; gap: 8px; max-height: none; height: auto; overflow: visible; padding: 0; }
+  .rbt-sidebar-single-widget, .rbt-sidebar-nav-list { display: contents; margin: 0; padding: 0; }
+  .rbt-sidebar-single-widget h2, .rbt-sidebar-widgets > hr { display: none; }
+  .rbt-sidebar-nav-list a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 9px 11px; margin: 0; border-radius: 9px; background: #f5f6fa; font-size: 12px; line-height: 1.4; }
+  .rbt-sidebar-nav-list a.active { background: #e9efff; color: #215ada; box-shadow: inset 0 0 0 1px #cfdbfb; }
+  .rbt-sidebar-nav-list a i { font-size: 15px; }
+  .rbt-sidebar-nav-list .badge { font-size: 10px; }
+}

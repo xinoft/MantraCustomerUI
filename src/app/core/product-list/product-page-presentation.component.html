@@ -3,6 +3,7 @@
     <section class="container product-page-banner" aria-label="Promotional banner">
       <a class="rbt-component-banner radius-8 listing-banner" [href]="banner.url" [attr.aria-label]="banner.heading||'View offer'">
         <img class="listing-banner-image" [src]="banner.imageUrl" alt="">
+        @if(banner.heading || banner.description || banner.priceText || banner.previousPriceText){
         <div class="listing-banner-inner">
           <div class="listing-banner-copy">
             @if(banner.heading){<h2 class="title">{{banner.heading}}</h2>}
@@ -13,6 +14,7 @@
             @if(banner.previousPriceText){<del class="rbt-dis-price-text">{{banner.previousPriceText}}</del>}
           </div>
         </div>
+        }
       </a>
     </section>
   }

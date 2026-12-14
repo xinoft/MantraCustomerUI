@@ -14,7 +14,7 @@ import { STORE_CONTACT_ADDRESS } from '../../shared/models/store-contact-details
   templateUrl: './contact.component.html', styleUrl: './contact.component.css', changeDetection: ChangeDetectionStrategy.OnPush })
 export class ContactComponent extends TemplatePage {
   readonly address = STORE_CONTACT_ADDRESS;
-  protected override readonly pageTitle = 'Contact us · Hugzy Weaves';
+  protected override readonly pageTitle = 'Contact us · Mantara';
   private readonly api = inject(ContactService);
   private readonly destroy = inject(DestroyRef);
   private readonly fb = inject(FormBuilder).nonNullable;

@@ -16,7 +16,7 @@ import { STORE_CONTACT_ADDRESS } from '../../shared/models/store-contact-details
 })
 export class PoliciesComponent extends TemplatePage {
   readonly address = STORE_CONTACT_ADDRESS;
-  protected override readonly pageTitle = 'Store policies · Hugzy Weaves';
+  protected override readonly pageTitle = 'Store policies · Mantara';
 
   constructor() {
     super();

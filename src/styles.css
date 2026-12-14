@@ -40,3 +40,13 @@ img.storefront-brand-logo { display: block; width: 190px; max-width: 100%; heigh
  .homepage-product-card .rbt-right-corner-portion{right:0;opacity:1;visibility:visible}
  .homepage-product-card .recommended-quick-actions.rbt-quick-btn-grp{opacity:1;visibility:visible;transform:translate(0)}
 }
+
+/* Compact account layout; desktop keeps the original sidebar and spacing. */
+@media (max-width: 991.98px) {
+  .account-page.rbt-section-gap { padding: 18px 0 28px; }
+  .account-page > .container { max-width: none; padding-right: 12px; padding-left: 12px; }
+  .account-page .rbt-profile-content-area { padding: 18px 14px; border: 1px solid #e8ebf1; border-radius: 14px; }
+  .account-page .rbt-scrollable-content { max-height: none; height: auto; overflow: visible; }
+  .account-page .rbt-profile-content-area h1 { font-size: 22px; line-height: 1.3; }
+  .account-page .row > :has(app-account-sidebar) + * { margin-top: 14px !important; }
+}
