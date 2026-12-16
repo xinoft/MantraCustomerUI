@@ -7,7 +7,7 @@
           <div class="bundle-products">
             @for(item of products(); track item.id) {
               <div class="bundle-product" [attr.data-bundle-product]="item.id">
-                <a class="bundle-image" routerLink="/product-details" [queryParams]="{productId:item.id}" [attr.aria-label]="'View '+item.name">
+                <a class="bundle-image" [routerLink]="item.slug ? ['/products', item.slug] : ['/product-details']" [queryParams]="item.slug ? {} : {productId:item.id}" [attr.aria-label]="'View '+item.name">
                   @if(image(item); as url) {<img [src]="url" [alt]="item.name" loading="lazy" (error)="imageFailed(url)">} @else {<i class="fa-regular fa-image" aria-hidden="true"></i>}
                 </a>
                 <input type="checkbox" [id]="'bundle-product-'+item.id" [checked]="selected().has(item.id)" [disabled]="busy()" [attr.aria-label]="'Include '+item.name" (change)="toggle(item.id,$any($event.target).checked)">

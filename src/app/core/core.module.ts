@@ -38,6 +38,7 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'home-fashion.html', component: HomeComponent },
   { path: 'products', component: ProductListComponent },
+  { path: 'products/:slug', component: ProductDetailsComponent },
   { path: 'shop.html', component: ProductListComponent },
   { path: 'product-details', component: ProductDetailsComponent },
   { path: 'product-single-default.html', component: ProductDetailsComponent },

@@ -20,13 +20,15 @@ describe('Live product details', () => {
   let activity:ProductActivity|null;
   let opens:number[];
   let params:BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+  let pathParams:BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   beforeEach(() => {
     localStorage.removeItem('inkers.recently-viewed.v1');
     activity=null;opens=[];
     params = new BehaviorSubject(convertToParamMap({productId:'7'}));
+    pathParams = new BehaviorSubject(convertToParamMap({}));
     TestBed.configureTestingModule({declarations:[ProductDetailsComponent],imports:[CommonModule,RouterModule],schemas:[NO_ERRORS_SCHEMA],providers:[
       {provide:ProductActivityService,useValue:{open:(id:number)=>{opens.push(id);return of(activity);}}},
-      provideRouter([]),provideHttpClient(),provideHttpClientTesting(),{provide:ActivatedRoute,useValue:{queryParamMap:params}},
+      provideRouter([]),provideHttpClient(),provideHttpClientTesting(),{provide:ActivatedRoute,useValue:{queryParamMap:params,paramMap:pathParams}},
       {provide:TemplateRuntimeService,useValue:{load:async()=>{},mount:()=>{},unmount:()=>{}}},
     ]});
   });
@@ -39,6 +41,14 @@ describe('Live product details', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/ecommerce/products/7').flush({...product,...overrides});
     await fixture.whenStable(); fixture.detectChanges(); return fixture;
   }
+  it('loads a slug URL and records activity using the resolved product identifier', async () => {
+    pathParams.next(convertToParamMap({slug:'saved-saree'}));
+    const fixture = TestBed.createComponent(ProductDetailsComponent); fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/ecommerce/products/by-slug/saved-saree').flush(product);
+    await fixture.whenStable(); fixture.detectChanges();
+    expect(fixture.componentInstance.state().product?.id).toBe(7);
+    expect(opens).toContain(7);
+  });
   it('uses linked colours and sizes, preferring matching attributes without duplicate choices', async () => {
     const fixture = await setup({variants:[
       {id:8,name:'Blue L',code:'8',colour:'#0000FF',size:'L'},

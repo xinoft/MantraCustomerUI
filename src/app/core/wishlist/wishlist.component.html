@@ -28,11 +28,11 @@
                       <button type="button" class="rbt-product-remove-btn rbt-round-btn" [attr.aria-label]="'Remove ' + line.name + ' from wishlist'" [disabled]="wishlist.busy()" (click)="wishlist.change(line.productId, true)"><span><i class="fa-solid fa-xmark"></i></span></button>
                     </td>
                     <td class="product-thumbnail">
-                      @if (image(line.product); as url) { <a routerLink="/product-details" [queryParams]="{productId:line.productId}"><img [src]="url" [alt]="line.name" loading="lazy" (error)="hideImage($event)"></a> }
+                      @if (image(line.product); as url) { <a [routerLink]="line.product?.slug ? ['/products', line.product!.slug] : ['/product-details']" [queryParams]="line.product?.slug ? {} : {productId:line.productId}"><img [src]="url" [alt]="line.name" loading="lazy" (error)="hideImage($event)"></a> }
                       @else { <i class="fa-regular fa-image" aria-label="No product image"></i> }
                     </td>
                     <td class="rbt-wish-product-info">
-                      <h2 class="rbt-wish-product-name h6"><a [routerLink]="line.product ? '/product-details' : null" [queryParams]="{productId:line.productId}">{{ line.product?.name || line.name }}</a></h2>
+                      <h2 class="rbt-wish-product-name h6"><a [routerLink]="line.product?.slug ? ['/products', line.product!.slug] : line.product ? ['/product-details'] : null" [queryParams]="line.product?.slug ? {} : {productId:line.productId}">{{ line.product?.name || line.name }}</a></h2>
                       @if (line.product; as product) {
                         <div class="rbt-product-price-text rbt-text-color-primary"><app-product-price [product]="product"></app-product-price></div>
                         <span class="rbt-product-id"><span class="rbt-text-semi-bold">SKU:</span> {{ product.code }}</span>

@@ -2,7 +2,7 @@ import { ProductActivityService } from '../../shared/services/product-activity.s
 import { variantChoices } from './variant-selection';
 import { productSpecifications } from './product-specifications';
 import { Component, ChangeDetectionStrategy, computed, inject, signal, afterRenderEffect, DestroyRef, ElementRef } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { offerCountdown } from './offer-countdown';
@@ -22,6 +22,7 @@ type DetailState = {product:StorefrontProduct|null;message:string;loading:boolea
 export class ProductDetailsComponent extends TemplatePage {
   readonly reviewSummary = signal<{enabled:boolean|null;count:number;average:number}>({enabled:null,count:0,average:0});
   private readonly products = inject(EcommerceProductsService);
+  private readonly route = inject(ActivatedRoute);
   private readonly recentViews = inject(RecentlyViewedService);
   private lastViewedProductId: number | null = null;
   private readonly refresh = new Subject<void>();
@@ -35,7 +36,8 @@ export class ProductDetailsComponent extends TemplatePage {
   /** Tracks each product navigation once; offer refreshes do not create extra views. */
   readonly activity=toSignal(this.activityProduct.pipe(distinctUntilChanged(),switchMap(id=>id>0 ? concat(this.activityApi.open(id),timer(60000,60000).pipe(switchMap(()=>this.activityApi.read(id)))).pipe(startWith(null)) : of(null))),{initialValue:null});
   readonly state = toSignal(combineLatest([
-    inject(ActivatedRoute).queryParamMap.pipe(map(params => params.get('productId')),distinctUntilChanged()),
+    combineLatest([this.route.paramMap ?? of(convertToParamMap({})), this.route.queryParamMap]).pipe(
+      map(([path, query]) => path.get('slug') ? 'slug:' + path.get('slug') : query.get('productId')), distinctUntilChanged()),
     this.refresh.pipe(startWith(undefined)),
   ]).pipe(switchMap(([value]) => this.load(value))),{initialValue:{product:null,message:'Loading product…',loading:true} as DetailState});
   readonly media = computed(() => (this.state().product?.files || []).filter(file => this.supported(file) && !this.failedUrls().has(file.url))
@@ -121,10 +123,12 @@ export class ProductDetailsComponent extends TemplatePage {
     this.reviewSummary.set({enabled:null,count:0,average:0});
     this.selectedUrl.set(''); this.failedUrls.set(new Set());
     const id = Number(value);
+    const slug = value?.startsWith('slug:') ? value.slice(5) : null;
     this.activityProduct.next(value && /^\d+$/.test(value) && Number.isSafeInteger(id) && id>0 ? id : 0);
-    if (!value || !/^\d+$/.test(value) || !Number.isSafeInteger(id) || id <= 0)
+    if (!slug && (!value || !/^\d+$/.test(value) || !Number.isSafeInteger(id) || id <= 0))
       return of({product:null,message:'Select a product from the product listing.',loading:false});
-    return this.products.get(id).pipe(
+    return (slug ? this.products.getBySlug(slug) : this.products.get(id)).pipe(
+      tap(product => this.activityProduct.next(product.id)),
       tap(product => this.recordView(product.id)),
       map(product => ({product,message:'',loading:false})),
       catchError((error:HttpErrorResponse) => of({product:null,message:this.errorMessage(error),loading:false})),

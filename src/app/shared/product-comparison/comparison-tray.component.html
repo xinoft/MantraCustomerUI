@@ -7,7 +7,7 @@
       @for(item of comparison.state().items; track item.id){
       <div class="col-6 col-md-3"><div class="rbt-card rbt-comparison-prd-box">
         <button type="button" class="close-btn rbt-round-btn" [attr.aria-label]="'Remove '+(item.product?.name || 'product '+item.id)+' from comparison'" (click)="comparison.remove(item.id)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <div class="rbt-comparison-prd-img"><a [routerLink]="item.product ? '/product-details' : null" [queryParams]="{productId:item.id}" (click)="comparison.open.set(false)"><app-comparison-image [product]="item.product" /></a></div>
+        <div class="rbt-comparison-prd-img"><a [routerLink]="item.product?.slug ? ['/products', item.product!.slug] : item.product ? ['/product-details'] : null" [queryParams]="item.product?.slug ? {} : {productId:item.id}" (click)="comparison.open.set(false)"><app-comparison-image [product]="item.product" /></a></div>
         <h3 class="rbt-product-title h6">{{item.product?.name || (item.error === 'unavailable' ? 'Product unavailable' : 'Unable to load product')}}</h3>
       </div></div>}
     </div></div>

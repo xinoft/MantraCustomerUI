@@ -36,10 +36,10 @@
                 <td [attr.data-comparison-product]="item.id"><div class="rbt-compare-item-wrapper">
                   <button type="button" class="rbt-product-remove-btn" [attr.aria-label]="'Remove '+(item.product?.name || 'product '+item.id)+' from comparison'" (click)="comparison.remove(item.id)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                   @if(item.product; as product){
-                    <a class="rbt-product-item-img" routerLink="/product-details" [queryParams]="{productId:product.id}" [attr.aria-label]="'View '+product.name"><app-comparison-image [product]="product" /></a>
+                    <a class="rbt-product-item-img" [routerLink]="product.slug ? ['/products', product.slug] : ['/product-details']" [queryParams]="product.slug ? {} : {productId:product.id}" [attr.aria-label]="'View '+product.name"><app-comparison-image [product]="product" /></a>
                     <div class="rbt-compare-values">
                       <div class="rbt-product-item-category">@for(category of product.categories; track category.id; let last=$last){<a routerLink="/products" [queryParams]="{categoryId:category.id}">{{category.name}}</a>{{last?'':', '}}}</div>
-                      <h2 class="rbt-product-item-title h6"><a routerLink="/product-details" [queryParams]="{productId:product.id}">{{product.name}}</a></h2>
+                      <h2 class="rbt-product-item-title h6"><a [routerLink]="product.slug ? ['/products', product.slug] : ['/product-details']" [queryParams]="product.slug ? {} : {productId:product.id}">{{product.name}}</a></h2>
                       <app-add-to-cart [product]="product" />
                     </div>
                   } @else {<div class="comparison-unavailable"><i class="fa-regular fa-image" aria-hidden="true"></i><h2 class="h6">{{item.error === 'unavailable' ? 'Product unavailable' : 'Could not load product'}}</h2><p>Product #{{item.id}}</p>@if(item.error === 'failed'){<button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm" (click)="refresh()">Retry</button>}</div>}

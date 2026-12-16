@@ -2,7 +2,7 @@
 <div class="rbt-card rbt-product-card has-hover-box-shadow" [attr.data-product-id]="product.id">
  <div class="inner catalog-reveal">
   <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-   <a routerLink="/product-details" [queryParams]="{productId:product.id}">
+   <a [routerLink]="product.slug ? ['/products', product.slug] : ['/product-details']" [queryParams]="product.slug ? {} : {productId:product.id}">
     <img class="rbt-prd-img" [src]="image()" [alt]="product.name" (error)="imageFailed($event)" loading="lazy">
     <img class="rbt-hover-img" [src]="hoverImage()" [alt]="product.name" (error)="imageFailed($event)" loading="lazy">
    </a>
@@ -14,7 +14,7 @@
   </div>
   <div class="rbt-card-body">
    <div class="rbt-card-subtitle rbt-card-catagories-text">@for(category of product.categories;track category.id;let last=$last){<a routerLink="/products" [queryParams]="{categoryId:category.id}">{{category.name}}</a>{{last?'':', '}}}</div>
-   <h2 class="rbt-card-title catalog-title"><a routerLink="/product-details" [queryParams]="{productId:product.id}" [title]="product.name">{{product.name}}</a></h2>
+   <h2 class="rbt-card-title catalog-title"><a [routerLink]="product.slug ? ['/products', product.slug] : ['/product-details']" [queryParams]="product.slug ? {} : {productId:product.id}" [title]="product.name">{{product.name}}</a></h2>
    <p class="catalog-code" [title]="product.code">Code: {{product.code}}</p>
    @if(product.shortDescription){<p class="catalog-summary" [title]="product.shortDescription">{{product.shortDescription}}</p>}
    @if(product.reviewsEnabled){<div class="rbt-card-rating"><app-product-rating [average]="product.averageRating??0" [count]="product.reviewCount??0" /></div>}

@@ -7,11 +7,11 @@
         <div class="rbt-card rbt-product-card rbt-list-view-variation" [class.list-view-md]="!modal()" [class.rbt-list-view-sm]="modal()">
           <div class="inner">
             <div class="rbt-card-body">
-              <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{productId: product.id}" [attr.data-bs-dismiss]="modal() ? 'modal' : null">{{ product.name }}</a></h2>
+              <h2 class="rbt-card-title"><a [routerLink]="product.slug ? ['/products', product.slug] : ['/product-details']" [queryParams]="product.slug ? {} : {productId:product.id}" [attr.data-bs-dismiss]="modal() ? 'modal' : null">{{ product.name }}</a></h2>
               <div class="pricing-part"><app-product-price [product]="product"></app-product-price><app-stock-warning [stockCount]="product.stockCount" /></div>
             </div>
             <div class="rbt-card-img rbt-bg-color-default rbt-curved-style-box">
-              <a class="recent-image" routerLink="/product-details" [queryParams]="{productId: product.id}" [attr.aria-label]="product.name" [attr.data-bs-dismiss]="modal() ? 'modal' : null"><app-comparison-image [product]="product"></app-comparison-image></a>
+              <a class="recent-image" [routerLink]="product.slug ? ['/products', product.slug] : ['/product-details']" [queryParams]="product.slug ? {} : {productId:product.id}" [attr.aria-label]="product.name" [attr.data-bs-dismiss]="modal() ? 'modal' : null"><app-comparison-image [product]="product"></app-comparison-image></a>
             </div>
           </div>
         </div>

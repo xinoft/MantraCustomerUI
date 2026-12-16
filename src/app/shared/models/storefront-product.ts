@@ -2,7 +2,7 @@ export interface StorefrontAttribute {attributeId:number;name:string;valueId:num
 export interface StorefrontProductFile {
   id: number; name: string; contentType: string; fileSize: number; isDefault: boolean; url: string;
 }
-export interface ProductVariant { customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
+export interface ProductVariant { slug?:string; customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
 export interface StorefrontProduct {
   isFreeDeliveryEnabled?: boolean;
   reviewsEnabled?: boolean; reviewCount?: number; averageRating?: number;

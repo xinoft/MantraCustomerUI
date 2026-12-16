@@ -173,15 +173,15 @@
                         <div class="rbt-store-variation-controls detail-live-attributes">
  @if (variantOptions('colour').length) {
  <div class="variant-field"><strong>Colour:</strong><div class="variant-swatches">
- @for (choice of variantOptions('colour'); track choice.id) {<a routerLink="/product-details" [queryParams]="{productId:choice.id}" [title]="choice.name" [attr.aria-label]="'Colour option: ' + choice.name" [attr.aria-current]="choice.colour === product.colour ? 'true' : null" [class.selected]="choice.colour === product.colour"><span [style.backgroundColor]="choice.colour"></span></a>}
+ @for (choice of variantOptions('colour'); track choice.id) {<a [routerLink]="choice.slug ? ['/products', choice.slug] : ['/product-details']" [queryParams]="choice.slug ? {} : {productId:choice.id}" [title]="choice.name" [attr.aria-label]="'Colour option: ' + choice.name" [attr.aria-current]="choice.colour === product.colour ? 'true' : null" [class.selected]="choice.colour === product.colour"><span [style.backgroundColor]="choice.colour"></span></a>}
  </div></div>}
  @if (variantOptions('size').length) {<div class="variant-field"><strong>Size: {{product.size || 'Choose a size'}}</strong><div class="variant-sizes">
- @for (choice of variantOptions('size'); track choice.id) {<a routerLink="/product-details" [queryParams]="{productId:choice.id}" [class.selected]="choice.size === product.size" [attr.aria-current]="choice.size === product.size ? 'true' : null">{{choice.size}}</a>}
+ @for (choice of variantOptions('size'); track choice.id) {<a [routerLink]="choice.slug ? ['/products', choice.slug] : ['/product-details']" [queryParams]="choice.slug ? {} : {productId:choice.id}" [class.selected]="choice.size === product.size" [attr.aria-current]="choice.size === product.size ? 'true' : null">{{choice.size}}</a>}
  </div></div>}
  @for(attribute of customAttributeGroups();track attribute.attributeId) {
  <div class="variant-field variant-custom-field"><strong>{{attribute.name}}: {{customAttributeValue(product,attribute.attributeId) || 'Choose an option'}}</strong><div class="variant-sizes">
  @for(choice of customAttributeOptions(attribute.attributeId);track choice.id) {
- <a routerLink="/product-details" [queryParams]="{productId:choice.id}" [class.selected]="customAttributeSelected(choice,attribute.attributeId)" [attr.aria-current]="customAttributeSelected(choice,attribute.attributeId) ? 'true' : null" [attr.aria-label]="attribute.name + ': ' + customAttributeValue(choice,attribute.attributeId)">{{customAttributeValue(choice,attribute.attributeId)}}</a>
+ <a [routerLink]="choice.slug ? ['/products', choice.slug] : ['/product-details']" [queryParams]="choice.slug ? {} : {productId:choice.id}" [class.selected]="customAttributeSelected(choice,attribute.attributeId)" [attr.aria-current]="customAttributeSelected(choice,attribute.attributeId) ? 'true' : null" [attr.aria-label]="attribute.name + ': ' + customAttributeValue(choice,attribute.attributeId)">{{customAttributeValue(choice,attribute.attributeId)}}</a>
  }</div></div>}
  @if (product.unit) {<div class="rbt-info-wrapper mt--12"><strong>Unit:</strong> {{product.unit}}</div>}
  @if (product.tags?.length) {<div class="rbt-tag-list rbt-tag-list-rounded mt--12">@for (tag of product.tags; track tag.id) {<a routerLink="/products" [queryParams]="{tags:tag.id}"><i [class]="tag.icon"></i>{{tag.name}}</a>}</div>}

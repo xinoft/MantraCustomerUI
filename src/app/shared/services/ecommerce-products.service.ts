@@ -39,6 +39,8 @@ export class EcommerceProductsService {
   private readonly api = inject(ECOMMERCE_API_URL);
   /** Reads one active public product with its current media and pricing. */
   get(productId: number) { return this.http.get<StorefrontProduct>(this.api + '/products/' + productId).pipe(timeout(15000)); }
+  /** Resolves a product URL slug using the public visibility rules. */
+  getBySlug(slug: string) { return this.http.get<StorefrontProduct>(this.api + '/products/by-slug/' + encodeURIComponent(slug)).pipe(timeout(15000)); }
   /** Requests one server-filtered, ordered page without deriving counts in the browser. */
   list(categoryId: number | null, page = 1, pageSize = DEFAULT_CATALOG_PAGE_SIZE, colours: string | null = null, price: CatalogSelection = {}) {
     const params = this.catalogParams(categoryId, page, pageSize, colours, price);

@@ -4,6 +4,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { EcommerceProductsService } from './ecommerce-products.service';
 
 describe('Public catalog HTTP adapter', () => {
+  it('loads product details by an encoded slug', () => {
+    TestBed.inject(EcommerceProductsService).getBySlug('rose ring').subscribe();
+    TestBed.inject(HttpTestingController).expectOne('/api/ecommerce/products/by-slug/rose%20ring').flush({id:153,slug:'rose ring'});
+  });
   beforeEach(() => TestBed.configureTestingModule({providers:[provideHttpClient(),provideHttpClientTesting()]}));
   afterEach(() => TestBed.inject(HttpTestingController).verify());
 

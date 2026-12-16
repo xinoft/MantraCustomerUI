@@ -75,7 +75,7 @@ export class StorefrontSearchComponent {
   /** Records the entered keyword when selecting a live product suggestion. */
   openProduct(product:StorefrontProduct):void {
     if(this.searching())this.api.record(this.query());
-    this.closed.emit();void this.router.navigate(['/product-details'],{queryParams:{productId:product.id}});
+    this.closed.emit();void this.router.navigate(product.slug ? ['/products',product.slug] : ['/product-details'],{queryParams:product.slug ? {} : {productId:product.id}});
   }
 
   /** Opens a real category while retaining the explicit search activity. */
