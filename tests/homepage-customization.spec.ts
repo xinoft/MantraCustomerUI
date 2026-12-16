@@ -1,16 +1,15 @@
 import { test,expect } from '@playwright/test';
 import { mockCart } from './mock-cart';
 
-test('late homepage configuration disposes the template slider before replacement',async({page})=>{
+test('late homepage configuration shows no demo while loading saved slides',async({page})=>{
   await mockCart(page);await page.route('**/api/ecommerce/categories',r=>r.fulfill({json:[]}));
   let release!:()=>void;const gate=new Promise<void>(resolve=>release=resolve);
   await page.route('**/api/ecommerce/homepage',async r=>{
     await gate;await r.fulfill({json:{designId:1,isCustomized:true,slides:[{id:'saved',imageUrl:'/assets/images/product-img/fashion/product-transparent-01.webp',smallHeading:null,largeHeading:'Saved collection',url:'/products'}]}});
   });
   await page.goto('/home');await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
-  const old=await page.locator('.rbt-hero-banner-activation-2').evaluateHandle((el:any)=>el.swiper);
+  await expect(page.locator('.rbt-hero-banner-activation-2,.homepage-custom-carousel')).toHaveCount(0);
   release();await expect(page.locator('.homepage-custom-carousel')).toBeVisible();
-  await expect.poll(()=>old.evaluate((slider:any)=>slider.destroyed)).toBe(true);
   await expect.poll(()=>page.locator('.homepage-custom-carousel').evaluate((el:any)=>!!el.swiper)).toBe(true);
 });
 
@@ -49,15 +48,15 @@ test('explicit empty carousel hides only the hero section',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/home');await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
   await expect(page.locator('.rbt-hero-banner-activation-2,.homepage-custom-carousel')).toHaveCount(0);
-  await expect(page.getByText('Categories Your May Interested')).toBeVisible();
+  await expect(page.getByText('Categories Your May Interested')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test('failed configuration request retains original template carousel',async({page})=>{
+test('failed configuration request keeps sample content hidden',async({page})=>{
   await mockCart(page);await page.route('**/api/ecommerce/categories',r=>r.fulfill({json:[]}));
   await page.route('**/api/ecommerce/homepage',r=>r.fulfill({status:503,json:{message:'Unavailable'}}));
   await page.goto('/home');await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
-  await expect(page.locator('.rbt-hero-banner-activation-2')).toBeVisible();
+  await expect(page.locator('.rbt-hero-banner-activation-2')).toHaveCount(0);
   await expect(page.locator('app-homepage-carousel')).toHaveCount(0);
 });
 
@@ -66,7 +65,7 @@ test('disabled carousel hides saved slides while retaining the other homepage se
   await page.route('**/api/ecommerce/homepage',r=>r.fulfill({json:{designId:1,isCustomized:true,carouselEnabled:false,slides:[{id:'saved',imageUrl:'/assets/images/banner/banner-1.jpg',smallHeading:'Saved',largeHeading:'Hidden collection',url:'/products'}]}}));
   await page.goto('/home');await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
   await expect(page.locator('.rbt-hero-banner-activation-2,.homepage-custom-carousel')).toHaveCount(0);
-  await expect(page.getByText('Categories Your May Interested')).toBeVisible();
+  await expect(page.getByText('Categories Your May Interested')).toHaveCount(0);
 });
 
 test('saved heading strip uses configured destinations and can be disabled independently',async({page})=>{
@@ -80,7 +79,7 @@ test('saved heading strip uses configured destinations and can be disabled indep
   await expect(strip.getByRole('link',{name:'External collection',exact:true})).toHaveAttribute('href','https://example.test/collection');
   enabled=false;await page.reload();await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
   await expect(page.locator('.rbt-catagories-scroll-area')).toHaveCount(0);
-  await expect(page.getByText('Categories Your May Interested')).toBeVisible();
+  await expect(page.getByText('Categories Your May Interested')).toHaveCount(0);
 });
 
 for(const width of [1440,768,390])test(`collection grid retains fixed slots and optional labels at ${width}`,async({page})=>{
@@ -203,7 +202,7 @@ for(const width of [1440,768,390])test('Item of the Week uses real details and g
 
 test('unconfigured Item of the Week stays independent of configured clearance visibility',async({page})=>{
  await mockCart(page);await page.route('**/api/ecommerce/categories',r=>r.fulfill({json:[]}));await page.route('**/api/ecommerce/homepage',r=>r.fulfill({json:{designId:1,isCustomized:true,slides:[],clearance:{isEnabled:false,isCustomized:true,endsAt:null,items:[]}}}));
- await page.goto('/home');await expect(page.locator('#rbt-product-block-02')).toBeVisible();await expect(page.locator('[data-template-clearance]')).toHaveCount(0);
+ await page.goto('/home');await expect(page.locator('#rbt-product-block-02')).toHaveCount(0);await expect(page.locator('[data-template-clearance]')).toHaveCount(0);
 });
 
 for(const width of [1440,768,390])test('lookbook points stay on the image and reveal linked products at '+width,async({page})=>{
@@ -218,18 +217,10 @@ for(const width of [1440,768,390])test('lookbook points stay on the image and re
  await section.getByRole('button',{name:'View Lookbook product 1',exact:true}).focus();await page.keyboard.press('Enter');await expect(section.locator('[data-lookbook-product="610"]')).toHaveClass(/active/);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
  enabled=false;await page.reload();await expect(section).toHaveCount(0);enabled=true;available=false;await page.reload();await expect(section).toHaveCount(0);
 });
-for(const width of [1440,768,390])test(`lookbook pagination stays inside its white section at ${width}`,async({page})=>{
+for(const width of [1440,768,390])test(`unconfigured lookbook stays hidden at ${width}`,async({page})=>{
  await page.setViewportSize({width,height:1000});await mockCart(page);
  await page.route('**/api/ecommerce/categories',route=>route.fulfill({json:[]}));
- await page.route('**/api/ecommerce/homepage',route=>route.fulfill({json:{designId:1,isCustomized:true,carouselEnabled:false,slides:[],recommendations:{isEnabled:false},clearance:{isEnabled:false},weeklyItem:{isEnabled:false},lookbook:{isEnabled:true,isCustomized:false},topSelling:{isEnabled:false},youtubeShorts:{isEnabled:false},instagramReels:{isEnabled:false}}}));
- await page.goto('/home');await expect(page.locator('.rbt-preloader')).toBeHidden();
- const section=page.locator('[data-template-lookbook]');await section.scrollIntoViewIfNeeded();
- const dots=section.locator('.swiper-pagination-bullet');await expect(dots.first()).toBeVisible();
- const gap=await section.evaluate(element=>{
-  const lowest=Math.max(...Array.from(element.querySelectorAll('.swiper-pagination-bullet')).map(dot=>dot.getBoundingClientRect().bottom));
-  return element.getBoundingClientRect().bottom-lowest;
- });
- // The active bullet has an outer ring, which also needs room above the next background.
- expect(gap).toBeGreaterThanOrEqual(12);
- await section.screenshot({path:`test-results/lookbook-pagination-${width}.png`,animations:'disabled'});
+ await page.route('**/api/ecommerce/homepage',route=>route.fulfill({json:{designId:1,isCustomized:false,slides:[],lookbook:{isEnabled:true,isCustomized:false}}}));
+ await page.goto('/home');await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
+ await expect(page.locator('[data-template-lookbook],[data-homepage-lookbook]')).toHaveCount(0);
 });

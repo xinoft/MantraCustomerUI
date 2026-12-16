@@ -63,7 +63,8 @@ export class LoginComponent {
         callback: result => { if (!this.destroy.destroyed) void this.signIn(result.credential); } });
       for (const element of this.host.nativeElement.querySelectorAll<HTMLElement>('.google-signin-host')) {
         element.replaceChildren();
-        google.renderButton(element, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', width: 300 });
+        const width = Math.min(360, Math.max(200, element.clientWidth || window.innerWidth - 80));
+        google.renderButton(element, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', width });
       }
       this.initialized = true; this.googleReady.set(true);
     } catch (error) { this.error.set(this.auth.errorMessage(error)); }

@@ -42,16 +42,12 @@
 
         </div>
     </div>
-    <div class="rbt-sidebar-widget-wrapper">
-        <div class="rbt-sidebar-widget-img">
-            <a href="#"><img src="assets/images/sidebar/sidebar-banner-one.webp" alt="Sidebar Banner"></a>
-        </div>
-    </div>
 </aside>
                 </div>
                 <div #catalogResults class="catalog-results col-xl-9 col-lg-8 col-md-12 col-sm-12 col-12 mt--24 mt_sm--8 mt_md--8" tabindex="-1" role="region" aria-label="Product results">
                     <div class="row row--12">
     <div class="col-md-12">
+        @if(tagOptions().length){
         <div class="rbt-shop-tools-wrapper">
             <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper w-100">
                 <p class="rbt-shop-tools-title h6">Fast Filter :</p>
@@ -62,6 +58,7 @@
                 </div>
             </div>
         </div>
+        }
         <div class="rbt-shop-tools-wrapper rbt-shop-tools-wrapper-var-one mt--20 mt_sm--12">
             <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper sm_w-100 md_w-100">
                 <p class="rbt-shop-tools-title h6">{{ resultSummary() }} @if(selectedSearch();as keyword){<span class="catalog-search-keyword"> · Search: “{{keyword}}”</span>}</p>
@@ -95,12 +92,6 @@
                 </div>
             </div>
 
-            <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper d-none d-lg-flex">
-                <div class="rbt-inner-search-field style-one rbt-search-field-rounded">
-                    <input type="text" placeholder="Search for products">
-                    <button class="rbt-round-btn search-btn" type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </div>
-            </div>
 
         </div>
         <div class="rbt-shop-tools-wrapper mt--20 d-none d-lg-block">

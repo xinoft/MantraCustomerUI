@@ -1957,6 +1957,12 @@ if (document.querySelector('.rbt-progress-parent path')) {
                                         e.preventDefault();
                                         const activeItemIndex = $(this).data('index');
                                         thisVal.slideTo(activeItemIndex);
+                                        if (window.matchMedia('(max-width:991px)').matches) {
+                                            thisVal.el.scrollIntoView({
+                                                block: 'start',
+                                                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+                                            });
+                                        }
                                     });
                                 },
                             },

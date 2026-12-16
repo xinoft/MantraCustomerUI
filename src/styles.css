@@ -50,3 +50,19 @@ img.storefront-brand-logo { display: block; width: 190px; max-width: 100%; heigh
   .account-page .rbt-profile-content-area h1 { font-size: 22px; line-height: 1.3; }
   .account-page .row > :has(app-account-sidebar) + * { margin-top: 14px !important; }
 }
+
+/* Lookbook controls stay reachable without hover on small and touch screens. */
+@media (max-width:991px), (hover:none), (pointer:coarse) {
+  .rbt-lookbook-area .rbt-product-card-style-2 .rbt-card-body { margin-bottom:0; transform:none !important; }
+  .rbt-lookbook-area .rbt-card-body > .rbt-right-corner-portion { position:static; width:auto; height:auto; opacity:1; visibility:visible; transform:none; background:transparent; }
+  .rbt-lookbook-area .rbt-card-body > .rbt-right-corner-portion::before,
+  .rbt-lookbook-area .rbt-card-body > .rbt-right-corner-portion::after { display:none; }
+  .rbt-lookbook-area .rbt-corner-portion-wrapper { position:static; width:auto; height:auto; transform:none; }
+  .rbt-lookbook-area .rbt-card-body .rbt-quick-btn-grp { position:static; display:flex; justify-content:flex-end; gap:8px; width:auto; height:auto; margin:0 0 10px; padding:0; opacity:1; visibility:visible; transform:none; }
+  .rbt-lookbook-area .rbt-card-body .rbt-quick-btn-grp .rbt-quick-btn { opacity:1; visibility:visible; transform:none; min-width:40px; min-height:40px; }
+}
+
+@media(max-width:991px) {
+  .rbt-lookbook-area [data-lookbook-product],
+  .rbt-lookbook-area .product-swiper-activation-three-lookbook { scroll-margin-top:112px; }
+}

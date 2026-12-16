@@ -29,11 +29,11 @@ export interface HomepageYoutubeShorts {isEnabled:boolean;videoIds:string[];}
 /** Public Instagram selection containing only canonical Reel shortcodes. */
 export interface HomepageInstagramReels {isEnabled:boolean;videoIds:string[];}
 export interface HomepageConfiguration {instagramReels?:HomepageInstagramReels;youtubeShorts?:HomepageYoutubeShorts;hero?:HomepageHero;topSelling?:HomepageTopSelling;lookbook?:HomepageLookbook;weeklyItem?:HomepageWeeklyItem;clearance?:HomepageClearance;banners?:HomepageBanners;designId:number;isCustomized:boolean;collection?:HomepageCollection;recommendations?:HomepageRecommendations;carouselEnabled?:boolean;headingStripEnabled?:boolean;headingStripCustomized?:boolean;headingItems?:{id:string;heading:string;url:string|null}[];slides:HomepageCarouselSlide[];}
-/** Reads public homepage configuration; unavailable or unconfigured installations keep their template layout. */
+/** Reads public homepage configuration; unavailable or unconfigured sections remain hidden. */
 @Injectable({providedIn:'root'})
 export class HomepageService {
   private readonly http=inject(HttpClient);
   private readonly api=inject(ECOMMERCE_API_URL);
-  /** Bounds configuration loading and preserves the template fallback when the API is unavailable. */
+  /** Bounds configuration loading without publishing sample content when the API is unavailable. */
   read(){return this.http.get<HomepageConfiguration>(this.api+'/homepage').pipe(timeout(15000),catchError(()=>of(null)));}
 }

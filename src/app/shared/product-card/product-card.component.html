@@ -24,7 +24,7 @@
      @if(product.isReturnEligible&&(product.returnDays??0)>0){<span class="catalog-return"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> {{product.returnDays}} {{product.returnDays===1?'day':'days'}} return policy</span>}
     </div>
    }
-   <div class="pricing-part"><app-product-price [product]="product" /><app-stock-warning [stockCount]="product.stockCount" /></div>
+   <div class="pricing-part"><app-product-price [product]="product" />@if(product.stockCount > 0){<app-stock-warning [stockCount]="product.stockCount" />}</div>
    <div class="prd-btn-grp"><app-add-to-cart [product]="product" /><div class="listing-compare-link"><app-comparison-button [product]="product" variant="link" /></div></div>
   </div>
  </div>

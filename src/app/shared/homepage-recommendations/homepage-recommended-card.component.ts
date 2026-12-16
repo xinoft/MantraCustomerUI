@@ -7,8 +7,8 @@ import { ProductQuickViewService } from '../services/product-quick-view.service'
  styleUrl:'./homepage-recommended-card.component.css',changeDetection:ChangeDetectionStrategy.OnPush})
 export class HomepageRecommendedCardComponent {
  readonly product=input.required<StorefrontProduct>();
- /** Controls the existing image fallback for merchandising sections. */
- readonly showSampleContent=input(true);
+ /** Missing product photography uses a neutral placeholder rather than a sample product. */
+ readonly showSampleContent=input(false);
  readonly quickView=inject(ProductQuickViewService);
  readonly selected=signal(0);
  /** Calculates the displayed saving from available prices; sample decoration never changes checkout pricing. */

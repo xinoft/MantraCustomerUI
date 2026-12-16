@@ -9,7 +9,7 @@ export class HomepageLookbookComponent {
  /** Selects a marker and reveals its product without navigating away from the lookbook. */
  choose(point:HomepageLookbookPoint,track:HTMLElement):void {
   this.selected.set(point.id);const card=track.querySelector<HTMLElement>('[data-lookbook-product="'+point.productId+'"]');
-  card?.scrollIntoView({block:'nearest',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  card?.scrollIntoView({block:matchMedia('(max-width:991px)').matches?'start':'nearest',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   card?.focus({preventScroll:true});
  }
  /** Provides a useful accessible marker label from current public product data. */
